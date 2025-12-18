@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Dán Excel vào Website</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  input {
+    display: block;
+    width: 380px;
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Dán dữ liệu từ Excel</h2>
+<p>Copy 1 dòng Excel → click vào ô <b>Họ và tên</b> → Ctrl + V</p>
+
+<input id="hoten" placeholder="Họ và tên">
+<input id="donvi" placeholder="Đơn vị công tác">
+<input id="email" placeholder="Email">
+<input id="dienthoai" placeholder="Điện thoại">
+
+<script>
+document.addEventListener("paste", function(e) {
+  const text = e.clipboardData.getData("text");
+  const cols = text.split(/\t|\n/);
+
+  const ids = ["hoten", "donvi", "email", "dienthoai"];
+  ids.forEach((id, i) => {
+    if (cols[i]) {
+      document.getElementById(id).value = cols[i].trim();
+    }
+  });
+
+  e.preventDefault();
+});
+</script>
+
+</body>
+</html>
+
